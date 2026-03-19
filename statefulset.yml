@@ -1,0 +1,24 @@
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: mydb
+
+spec:
+  replicas: 5
+  selector:
+    matchLabels:
+      tier: db
+  template:
+    metadata:
+      name: mytemplate
+      labels:
+        tier: db
+    spec:
+      containers:
+        - name: cont1
+          image: shaikmustafa/paytm:bus  
+          ports:
+            - containerPort: 80   
+
+
